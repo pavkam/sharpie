@@ -44,7 +44,6 @@ public sealed class Terminal: ITerminal, IDisposable
     private static bool _terminalInstanceActive;
     private int _batchUpdateLocks;
     private SynchronizationContext? _boundSynchronizationContext;
-    private readonly ColorManager _colorManager;
     private readonly EventPump _eventPump;
     private TerminalSurface? _footer;
     private TerminalSurface? _header;
@@ -53,7 +52,6 @@ public sealed class Terminal: ITerminal, IDisposable
     private readonly uint? _initialMouseMask;
     private ManualResetEventSlim? _runCompletedEvent;
     private readonly Screen _screen;
-    private readonly SoftLabelKeyManager _softLabelKeyManager;
 
     /// <summary>
     ///     Creates a new instance
@@ -86,7 +84,7 @@ public sealed class Terminal: ITerminal, IDisposable
 
         // Screen setup.
         var managedCaret = Options.CaretMode == CaretMode.Invisible;
-        _softLabelKeyManager = new(this, Options.SoftLabelKeyMode);
+        SoftLabelKeys = new(this, Options.SoftLabelKeyMode);
         if (Options.AllocateHeader)
         {
             _ = curses.ripoffline(1, (handle, _) =>
@@ -132,7 +130,7 @@ public sealed class Terminal: ITerminal, IDisposable
         }
 
         _eventPump = new(this);
-        _colorManager = new(this, Options.UseColors);
+        Colors = new(this, Options.UseColors);
 
         // After screen creation.
         _ = curses.intrflush(IntPtr.Zero, Options.ManualFlush)
@@ -232,7 +230,7 @@ public sealed class Terminal: ITerminal, IDisposable
         get
         {
             AssertAlive();
-            return _colorManager;
+            return field;
         }
     }
 
@@ -242,7 +240,7 @@ public sealed class Terminal: ITerminal, IDisposable
         get
         {
             AssertAlive();
-            return _softLabelKeyManager;
+            return field;
         }
     }
 
@@ -303,10 +301,7 @@ public sealed class Terminal: ITerminal, IDisposable
 
         CancelRun(true);
 
-        if (_screen != null!)
-        {
-            _screen.Dispose();
-        }
+        _screen?.Dispose();
 
         _footer?.Dispose();
         _header?.Dispose();

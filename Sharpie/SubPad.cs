@@ -121,23 +121,14 @@ public sealed class SubPad: Surface, ISubPad
     }
 
     /// <inheritdoc cref="Surface.AssertSynchronized" />
-    protected internal override void AssertSynchronized()
-    {
-        if (Pad != null!)
-        {
-            Pad.AssertSynchronized();
-        }
-    }
+    protected internal override void AssertSynchronized() => Pad?.AssertSynchronized();
 
     /// <inheritdoc cref="Surface.Delete" />
     protected override void Delete()
     {
         AssertSynchronized();
 
-        if (Pad != null!)
-        {
-            Pad.RemoveChild(this);
-        }
+        Pad?.RemoveChild(this);
 
         base.Delete();
     }
