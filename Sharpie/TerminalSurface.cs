@@ -104,11 +104,5 @@ public class TerminalSurface: Surface, ITerminalSurface
     }
 
     /// <inheritdoc cref="Surface.AssertSynchronized" />
-    protected internal override void AssertSynchronized()
-    {
-        if (Terminal != null!)
-        {
-            Terminal.AssertSynchronized();
-        }
-    }
+    protected internal override void AssertSynchronized() => Terminal?.AssertSynchronized();
 }

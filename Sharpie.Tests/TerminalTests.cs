@@ -192,7 +192,7 @@ public class TerminalTests
         _terminal = new(_cursesMock.Object, new(AllocateHeader: true));
 
         _ = _terminal.Header.ShouldNotBeNull();
-        _terminal.Header!.Handle.ShouldBe(new(100));
+        _terminal.Header.Handle.ShouldBe(new(100));
         ((ITerminal) _terminal).Header.ShouldBe(_terminal.Header);
     }
 
@@ -229,7 +229,7 @@ public class TerminalTests
         _terminal = new(_cursesMock.Object, new(AllocateFooter: true));
 
         _ = _terminal.Footer.ShouldNotBeNull();
-        _terminal.Footer!.Handle.ShouldBe(new(100));
+        _terminal.Footer.Handle.ShouldBe(new(100));
         ((ITerminal) _terminal).Footer.ShouldBe(_terminal.Footer);
     }
 
