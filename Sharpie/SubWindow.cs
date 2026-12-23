@@ -122,23 +122,14 @@ public sealed class SubWindow: Surface, ISubWindow
     }
 
     /// <inheritdoc cref="Surface.AssertSynchronized" />
-    protected internal override void AssertSynchronized()
-    {
-        if (Window != null!)
-        {
-            Window.AssertSynchronized();
-        }
-    }
+    protected internal override void AssertSynchronized() => Window?.AssertSynchronized();
 
     /// <inheritdoc cref="Surface.Delete" />
     protected override void Delete()
     {
         AssertSynchronized();
 
-        if (Window != null!)
-        {
-            Window.RemoveChild(this);
-        }
+        Window?.RemoveChild(this);
 
         base.Delete();
     }
