@@ -343,10 +343,7 @@ public sealed class Window: TerminalSurface, IWindow
             window.Destroy();
         }
 
-        if (Screen != null!)
-        {
-            Screen.RemoveChild(this);
-        }
+        Screen?.RemoveChild(this);
 
         base.Delete();
     }

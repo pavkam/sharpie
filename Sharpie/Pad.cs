@@ -158,13 +158,7 @@ public sealed class Pad: Surface, IPad
     }
 
     /// <inheritdoc cref="Surface.AssertSynchronized" />
-    protected internal override void AssertSynchronized()
-    {
-        if (Screen != null!)
-        {
-            Screen.AssertSynchronized();
-        }
-    }
+    protected internal override void AssertSynchronized() => Screen?.AssertSynchronized();
 
     /// <summary>
     ///     Registers a sub-pad as a child. This is an internal function.
@@ -208,10 +202,7 @@ public sealed class Pad: Surface, IPad
             subPad.Destroy();
         }
 
-        if (Screen != null!)
-        {
-            Screen.RemoveChild(this);
-        }
+        Screen?.RemoveChild(this);
 
         base.Delete();
     }
